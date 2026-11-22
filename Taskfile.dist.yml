@@ -1,0 +1,67 @@
+# https://taskfile.dev
+version: '3.50'
+
+silent: true
+
+vars:
+  SPECS_TEMPLATE_NAME: specs-hugo-template
+  SPECS_TEMPLATE_TEST_NAME: '{{ .SPECS_TEMPLATE_NAME }}-test'
+
+tasks:
+
+  update:
+    desc: Update the specs template
+    deps: [ cleanup:ignored ]
+    cmds:
+      - specs template save . "{{ .SPECS_TEMPLATE_NAME }}" --force
+
+  validate:
+    desc: Validate the specs template
+    cmds:
+      - specs template validate . --strict
+
+  cleanup:ignored:
+    desc: Remove all git ignored files
+    internal: true
+    cmds:
+      - git clean -Xdf
+
+  cleanup:
+    desc: Cleanup of almost all git gitignored files and untracked files
+    prompt: This could potentially delete untracked files!! Do you want to continue?
+    cmds:
+      - git clean -xd --force
+
+  cleanup:dry-run:
+    desc: Display all files that are either ignored or untracked
+    cmds:
+      - git clean -xdn
+
+  test:
+    desc: Test the specs template
+    deps: [ cleanup:ignored, test:cleanup ]
+    cmds:
+      - specs template save . "{{ .SPECS_TEMPLATE_TEST_NAME }}" --force
+      - specs template use "{{ .SPECS_TEMPLATE_TEST_NAME }}" "../{{ .SPECS_TEMPLATE_TEST_NAME }}" --use-defaults {{ .CLI_ARGS }}
+      - git -C "../{{ .SPECS_TEMPLATE_TEST_NAME }}" commit -m "Initial commit"
+      - code "../{{ .SPECS_TEMPLATE_TEST_NAME }}"
+
+  test:interactive:
+    desc: Test the specs template interactively
+    deps: [ cleanup:ignored, test:cleanup ]
+    interactive: true
+    cmds:
+      - specs template save . "{{ .SPECS_TEMPLATE_TEST_NAME }}" --force
+      - specs template use "{{ .SPECS_TEMPLATE_TEST_NAME }}" "../{{ .SPECS_TEMPLATE_TEST_NAME }}"
+      - git -C "../{{ .SPECS_TEMPLATE_TEST_NAME }}" commit -m "Initial commit"
+      - code "../{{ .SPECS_TEMPLATE_TEST_NAME }}"
+
+  test:cleanup:
+    desc: Cleanup specs template test files
+    dir: ..
+    status:
+      - test ! -d "{{ .SPECS_TEMPLATE_TEST_NAME }}"
+    cmds:
+      - cd "{{ .SPECS_TEMPLATE_TEST_NAME }}" && task down
+      - rm -rf "{{ .SPECS_TEMPLATE_TEST_NAME }}"
+      - specs template delete "{{ .SPECS_TEMPLATE_TEST_NAME }}"
