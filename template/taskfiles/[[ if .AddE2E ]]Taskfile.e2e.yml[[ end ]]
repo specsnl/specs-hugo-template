@@ -1,0 +1,20 @@
+# https://taskfile.dev
+version: '3.50'
+
+tasks:
+
+  test:
+    desc: Build the site and run the Playwright E2E tests against it, served by nginx
+    cmds:
+      - task: :build
+      - defer:
+          task: :dc
+          vars:
+            SUB_CMD: '--profile e2e down --remove-orphans'
+      - task: :dc
+        vars:
+          SUB_CMD: '--profile e2e up --detach web'
+      - task: :dc:run:e2e-playwright
+        vars:
+          SUB_CMD: 'node_modules/.bin/playwright test'
+

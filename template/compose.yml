@@ -1,0 +1,73 @@
+volumes:
+  cache:
+
+services:
+  volume-init:
+    image: [[ .BusyboxImageTag ]]
+    user: root
+    volumes:
+      - cache:/cache
+    command:
+      - sh
+      - -c
+      - |
+        mkdir -p /cache/hugo
+        mkdir -p /cache/npm
+        mkdir -p /cache/pnpm
+        chown -R ${FIXUID:-1000}:${FIXGID:-1000} /cache
+
+  hugo:
+    user: ${FIXUID:-1000}:${FIXGID:-1000}
+    # Latest version: https://hub.docker.com/r/hugomods/hugo/tags (a debian-*-node-* tag: Node.js runs pnpm[[ if .AddTailwind ]] and the Tailwind CLI[[ end ]])
+    # Builds[[ if .AddE2E ]], the E2E tests[[ end ]] and CI all use this image, so it is the only place the Hugo version is pinned.
+    image: [[ .HugoImageTag ]]
+    working_dir: /src
+    environment:
+      # The image's home directory belongs to its own user, not to FIXUID
+      HOME: /tmp
+      HUGO_CACHEDIR: /cache/hugo
+      NPM_CONFIG_CACHE: /cache/npm
+      npm_config_store_dir: /cache/pnpm
+    depends_on:
+      volume-init:
+        condition: service_completed_successfully
+    volumes:
+      - .:/src
+      - cache:/cache
+    ports:
+      - "${DOCKER_HUGO_PORT:-1313}:1313"
+
+  web:
+    profiles: [preview[[ if .AddE2E ]], e2e[[ end ]]]
+    # Latest version: https://hub.docker.com/_/nginx/tags
+    image: [[ .NginxImageTag ]]
+    volumes:
+      - ./public:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "${DOCKER_WEB_PORT:-8080}:80"
+
+  markdown-linter:
+    profiles: [markdown]
+    user: ${FIXUID:-1000}:${FIXGID:-1000}
+    # Latest version: https://hub.docker.com/r/davidanson/markdownlint-cli2/tags
+    image: [[ .MarkdownlintImageTag ]]
+    working_dir: /workdir
+    volumes:
+      - .:/workdir
+[[- if .AddE2E ]]
+
+  e2e-playwright:
+    profiles: [e2e]
+    user: ${FIXUID:-1000}:${FIXGID:-1000}
+    # Keep in step with @playwright/test in package.json.
+    image: mcr.microsoft.com/playwright:v[[ .PlaywrightVersion ]]-noble
+    working_dir: /src
+    environment:
+      BASE_URL: http://web
+      HOME: /tmp
+    depends_on:
+      - web
+    volumes:
+      - .:/src
+[[- end ]]

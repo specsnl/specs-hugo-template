@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ site.Params.description }}">
+    <title>{{ site.Title }}</title>
+
+    {{ partial "css.html" . }}
+</head>
+
+<body[[ if .AddTailwind ]] class="antialiased text-main"[[ end ]]>
+    <main[[ if .AddTailwind ]] class="max-w-6xl m-auto p-5"[[ end ]]>
+        <h1[[ if .AddTailwind ]] class="font-bold text-4xl mb-4"[[ end ]]>{{ site.Title }}</h1>
+        <p>{{ site.Params.description }}</p>
+    </main>
+
+    {{ partial "footer.html" . }}
+</body>
+
+</html>

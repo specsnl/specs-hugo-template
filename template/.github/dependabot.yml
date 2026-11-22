@@ -1,0 +1,61 @@
+# Config options: https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+    labels:
+      - dependencies
+      - npm
+    commit-message:
+      prefix: build
+      include: scope
+    groups:
+[[- if .AddTailwind ]]
+      tailwindcss:
+        patterns:
+          - tailwindcss
+          - "@tailwindcss/*"
+[[- end ]]
+[[- if .AddE2E ]]
+      playwright:
+        patterns:
+          - "@playwright/test"
+[[- end ]]
+      npm-minor-patch:
+        update-types:
+          - minor
+          - patch
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+    labels:
+      - dependencies
+      - github-actions
+    commit-message:
+      prefix: build
+      include: scope
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+[[- if .AddE2E ]]
+    ignore:
+      # Bumped by hand together with @playwright/test in package.json (versions must match)
+      - dependency-name: mcr.microsoft.com/playwright
+[[- end ]]
+    labels:
+      - dependencies
+      - docker
+    commit-message:
+      prefix: build
+      include: scope

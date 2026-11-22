@@ -1,0 +1,8 @@
+[[- if .AddTailwind -]]
+allowBuilds:
+  # Ships prebuilt binaries; its install script only builds from source as a fallback
+  '@parcel/watcher': false
+
+# Hugo runs the Tailwind CLI as a Node.js script, so node_modules/.bin needs symlinks instead of shell shims
+preferSymlinkedExecutables: true
+[[- end ]]

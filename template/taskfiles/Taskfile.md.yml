@@ -1,0 +1,30 @@
+# https://taskfile.dev
+version: '3.50'
+
+tasks:
+
+  check:
+    desc: Check the style of the markdown files with markdownlint
+    cmds:
+      - task: :dc:run:markdown-linter
+        vars:
+          SUB_CMD: '{{ .MD_FLAGS }}'
+
+  fix:
+    desc: 'Fix the markdown style: align the tables, then apply the autofixable lint rules'
+    cmds:
+      - task: fix-tables
+      - task: check
+        vars:
+          MD_FLAGS: --fix
+
+  fix-tables:
+    desc: Align the tables in the markdown files
+    deps: [ ':install' ]
+    vars:
+      MD_FILES:
+        sh: git ls-files '*.md' | tr '\n' ' '
+    cmds:
+      - task: :dc:run:hugo
+        vars:
+          SUB_CMD: 'node_modules/.bin/markdown-table-formatter {{ .MD_FILES }}'

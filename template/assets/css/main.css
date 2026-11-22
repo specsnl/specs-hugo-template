@@ -1,0 +1,21 @@
+[[- if .AddTailwind -]]
+@import 'tailwindcss';
+@source 'hugo_stats.json';
+
+@theme {
+    --color-main: #323842;
+}
+[[- else -]]
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    color: #323842;
+}
+
+main,
+footer {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 1.25rem;
+}
+[[- end ]]

@@ -1,0 +1,25 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "name": "[[ .ProjectShortName | toKebabCase ]]",
+    "private": true,
+    "type": "module",
+[[- if .AddE2E ]]
+    "scripts": {
+        "test:e2e": "playwright test"
+    },
+[[- end ]]
+    "devDependencies": {
+[[- if .AddE2E ]]
+        "@playwright/test": "^[[ .PlaywrightVersion ]]",
+[[- end ]]
+[[- if .AddTailwind ]]
+        "@tailwindcss/cli": "^[[ .TailwindVersion ]]",
+[[- end ]]
+        "markdown-table-formatter": "^[[ .MarkdownTableFormatterVersion ]]"[[ if .AddTailwind ]],
+        "tailwindcss": "^[[ .TailwindVersion ]]"[[ end ]]
+    },
+    "packageManager": "pnpm@[[ .PnpmVersion ]]",
+    "engines": {
+        "node": ">=26.0.0"
+    }
+}

@@ -1,0 +1,14 @@
+/node_modules
+/public
+/resources/_gen
+/.hugo_build.lock
+[[- if .AddTailwind ]]
+/hugo_stats.json
+[[- end ]]
+[[- if .AddE2E ]]
+/playwright-report
+/test-results
+[[- end ]]
+/.idea
+/.vscode
+.DS_Store
