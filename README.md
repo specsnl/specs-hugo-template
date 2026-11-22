@@ -1,0 +1,72 @@
+# specs-hugo-template
+
+A [Specs](https://github.com/specsnl/specs-cli) template for static websites built with [Hugo](https://gohugo.io/),
+optionally with [Tailwind CSS](https://tailwindcss.com/) and [Playwright](https://playwright.dev/) E2E tests, and
+deployed to GitHub Pages.
+
+Everything runs in Docker through [Task](https://taskfile.dev/): Hugo, Node.js, pnpm, nginx, markdownlint and
+Playwright. The generated project's README lists its tasks.
+
+## Install/Usage instructions
+
+**Requirements:**
+
+- [Specs CLI](https://github.com/specsnl/specs-cli)
+- [Docker](https://www.docker.com/products/docker-desktop) and [Task](https://taskfile.dev/installation/): the
+  post-use hook installs the Node packages (creating `pnpm-lock.yaml`) and aligns the markdown tables
+
+Download the template and store it locally:
+
+```bash
+specs template download specsnl/specs-hugo-template hugo-website
+```
+
+Or use it directly without downloading:
+
+```bash
+specs use specsnl/specs-hugo-template <dir-name>
+```
+
+## Variables
+
+| Variable             | Default                         | Used for                                                      |
+|----------------------|---------------------------------|---------------------------------------------------------------|
+| `ProjectName`        | `Acme`                          | The site title and the README heading                         |
+| `ProjectShortName`   | `acme`                          | The `package.json` name                                       |
+| `ProjectDescription` | `The website of <ProjectName>.` | The meta description                                          |
+| `Domain`             | `acme.nl`                       | The `baseURL` and the GitHub Pages custom domain              |
+| `Locale`             | `nl` (or `en`)                  | The `lang` of the page                                        |
+| `RepoName`           | `specsnl/acme-website`          | The `source` of the rulesets in `.github/rulesets/`           |
+| `IssueTracker`       | `github` (or `linear`)          | The PR title scope: `#123` or `<IssuePrefix>-123`             |
+| `IssuePrefix`        | `ACME`                          | The Linear team key, when `IssueTracker` is `linear`          |
+| `AddTailwind`        | `true`                          | Tailwind CSS 4; without it `assets/css/main.css` is plain CSS |
+| `AddE2E`             | `true`                          | Playwright E2E tests; without them CI runs a "Build site" job |
+
+The image and package versions are pinned once, under `computed` in `project.yml`. Dependabot keeps them up to date
+in the generated project.
+
+## Overview task commands
+
+An overview of all Task commands:
+
+```bash
+$ task --list
+
+task: Available tasks for this project:
+* cleanup:                Cleanup of almost all git gitignored files and untracked files
+* test:                   Test the specs template
+* update:                 Update the specs template
+* validate:               Validate the specs template
+* cleanup:dry-run:        Display all files that are either ignored or untracked
+* test:cleanup:           Cleanup specs template test files
+* test:interactive:       Test the specs template interactively
+```
+
+Pass variables to `task test` after `--`, e.g. `task test -- --arg AddTailwind=false --arg AddE2E=false`. Booleans
+passed with `--arg` need specs-cli v0.0.16 or later
+([#180](https://github.com/specsnl/specs-cli/issues/180)); with older versions use a values file:
+`task test -- --values values.json`.
+
+## License
+
+The MIT License (MIT). Please see [License File](LICENSE) for more information.
