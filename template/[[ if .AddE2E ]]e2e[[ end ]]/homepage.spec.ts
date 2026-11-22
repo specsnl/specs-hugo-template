@@ -6,13 +6,13 @@ test.describe('Homepage', () => {
     });
 
     test('shows the title, language and description', async ({ page }) => {
-        await expect(page).toHaveTitle([[ .ProjectName | toJson ]]);
+        await expect(page).toHaveTitle([[ .ProjectName | toRawJson ]]);
         await expect(page.locator('html')).toHaveAttribute('lang', '[[ .Locale ]]');
         await expect(page.locator('meta[name="description"]')).toHaveAttribute(
             'content',
-            [[ .ProjectDescription | toJson ]],
+            [[ .ProjectDescription | toRawJson ]],
         );
-        await expect(page.getByRole('heading', { level: 1 })).toHaveText([[ .ProjectName | toJson ]]);
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText([[ .ProjectName | toRawJson ]]);
     });
 
     test('loads the stylesheet', async ({ page, request }) => {

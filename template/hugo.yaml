@@ -1,11 +1,11 @@
 baseURL: https://[[ .Domain ]]/
 locale: [[ .Locale ]]
-title: [[ .ProjectName | toJson ]]
+title: [[ .ProjectName | toRawJson ]]
 disableKinds: [rss, section, sitemap, taxonomy, term]
 cleanDestinationDir: true
 
 params:
-  description: [[ .ProjectDescription | toJson ]]
+  description: [[ .ProjectDescription | toRawJson ]]
 [[- if .AddTailwind ]]
 
 # Tailwind CSS scans hugo_stats.json for the classes the templates use
