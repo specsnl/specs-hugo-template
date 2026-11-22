@@ -15,16 +15,18 @@ Playwright. The generated project's README lists its tasks.
 - [Docker](https://www.docker.com/products/docker-desktop) and [Task](https://taskfile.dev/installation/): the
   post-use hook installs the Node packages (creating `pnpm-lock.yaml`) and aligns the markdown tables
 
+The repository is private, so specs-cli clones it over SSH with your GitHub key.
+
 Download the template and store it locally:
 
 ```bash
-specs template download specsnl/specs-hugo-template hugo-website
+specs template download git@github.com:specsnl/specs-hugo-template specs-hugo-template
 ```
 
 Or use it directly without downloading:
 
 ```bash
-specs use specsnl/specs-hugo-template <dir-name>
+specs use git@github.com:specsnl/specs-hugo-template <dir-name>
 ```
 
 ## Variables
