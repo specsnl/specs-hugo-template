@@ -44,7 +44,10 @@ tasks:
       - specs template save . "{{ .SPECS_TEMPLATE_TEST_NAME }}" --force
       - specs template use "{{ .SPECS_TEMPLATE_TEST_NAME }}" "../{{ .SPECS_TEMPLATE_TEST_NAME }}" --use-defaults {{ .CLI_ARGS }}
       - git -C "../{{ .SPECS_TEMPLATE_TEST_NAME }}" commit -m "Initial commit"
-      - code "../{{ .SPECS_TEMPLATE_TEST_NAME }}"
+      - cmd: zed "../{{ .SPECS_TEMPLATE_TEST_NAME }}"
+        if: command -v zed
+      - cmd: code "../{{ .SPECS_TEMPLATE_TEST_NAME }}"
+        if: '! command -v zed && command -v code'
 
   test:interactive:
     desc: Test the specs template interactively
@@ -54,7 +57,10 @@ tasks:
       - specs template save . "{{ .SPECS_TEMPLATE_TEST_NAME }}" --force
       - specs template use "{{ .SPECS_TEMPLATE_TEST_NAME }}" "../{{ .SPECS_TEMPLATE_TEST_NAME }}"
       - git -C "../{{ .SPECS_TEMPLATE_TEST_NAME }}" commit -m "Initial commit"
-      - code "../{{ .SPECS_TEMPLATE_TEST_NAME }}"
+      - cmd: zed "../{{ .SPECS_TEMPLATE_TEST_NAME }}"
+        if: command -v zed
+      - cmd: code "../{{ .SPECS_TEMPLATE_TEST_NAME }}"
+        if: '! command -v zed && command -v code'
 
   test:cleanup:
     desc: Cleanup specs template test files
