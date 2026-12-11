@@ -18,9 +18,10 @@ services:
 
   hugo:
     user: ${FIXUID:-1000}:${FIXGID:-1000}
-    # Latest version: https://hub.docker.com/r/hugomods/hugo/tags (a debian-*-node-* tag: Node.js runs pnpm[[ if .AddTailwind ]] and the Tailwind CLI[[ end ]])
+    # Latest version: https://github.com/gohugoio/hugo/pkgs/container/hugo
     # Builds[[ if .AddE2E ]], the E2E tests[[ end ]] and CI all use this image, so it is the only place the Hugo version is pinned.
     image: [[ .HugoImageTag ]]
+    entrypoint: []
     working_dir: /src
     environment:
       # The image's home directory belongs to its own user, not to FIXUID

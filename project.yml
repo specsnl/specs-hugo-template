@@ -14,8 +14,8 @@ AddTailwind: true
 AddE2E: true
 
 computed:
-  # Latest version: https://hub.docker.com/r/hugomods/hugo/tags (a debian-*-node-* tag: the Tailwind CLI needs Node.js)
-  HugoImageTag: "hugomods/hugo:debian-std-node-non-root-0.165.0"
+  # Latest version: https://github.com/gohugoio/hugo/pkgs/container/hugo
+  HugoImageTag: "ghcr.io/gohugoio/hugo:v0.172.0"
   # Latest version: https://hub.docker.com/_/nginx/tags
   NginxImageTag: "nginx:1.31.9-alpine"
   # Latest version: https://hub.docker.com/_/busybox/tags
