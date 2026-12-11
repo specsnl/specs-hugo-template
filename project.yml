@@ -17,19 +17,19 @@ computed:
   # Latest version: https://github.com/gohugoio/hugo/pkgs/container/hugo
   HugoImageTag: "ghcr.io/gohugoio/hugo:v0.172.0"
   # Latest version: https://hub.docker.com/_/nginx/tags
-  NginxImageTag: "nginx:1.31.9-alpine"
+  NginxImageTag: "nginx:1.31.11-alpine"
   # Latest version: https://hub.docker.com/_/busybox/tags
   BusyboxImageTag: "busybox:1.38.0-musl"
   # Latest version: https://hub.docker.com/r/davidanson/markdownlint-cli2/tags
   MarkdownlintImageTag: "davidanson/markdownlint-cli2:v0.24.2"
   # Latest version: https://www.npmjs.com/package/@playwright/test (also the mcr.microsoft.com/playwright image tag)
-  PlaywrightVersion: "1.65.1"
+  PlaywrightVersion: "1.66.0"
   # Latest version: https://www.npmjs.com/package/tailwindcss
   TailwindVersion: "4.3.5"
   # Latest version: https://www.npmjs.com/package/markdown-table-formatter
   MarkdownTableFormatterVersion: "2.1.0"
   # Latest version: https://www.npmjs.com/package/pnpm
-  PnpmVersion: "12.21.0"
+  PnpmVersion: "12.29.0"
 
 hooks:
   post-use:
