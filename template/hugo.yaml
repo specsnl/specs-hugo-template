@@ -2,19 +2,22 @@ baseURL: https://[[ .Domain ]]/
 locale: [[ .Locale ]]
 title: [[ .ProjectName | toRawJson ]]
 disableKinds: [rss, section, sitemap, taxonomy, term]
-cleanDestinationDir: true
 
-params:
-  description: [[ .ProjectDescription | toRawJson ]]
-[[- if .AddTailwind ]]
-
-# Tailwind CSS scans hugo_stats.json for the classes the templates use
 build:
+  cleanDestinationDir:
+    enable: true
+[[- if .AddTailwind ]]
+  # Tailwind CSS scans hugo_stats.json for the classes the templates use
   buildStats:
     enable: true
   cachebusters:
     - source: assets/notwatching/hugo_stats\.json
       target: css
+[[- end ]]
+
+params:
+  description: [[ .ProjectDescription | toRawJson ]]
+[[- if .AddTailwind ]]
 
 module:
   mounts:

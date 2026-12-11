@@ -51,7 +51,7 @@ updates:
 [[- if .AddE2E ]]
     ignore:
       # Bumped by hand together with @playwright/test in package.json (versions must match)
-      - dependency-name: mcr.microsoft.com/playwright
+      - dependency-name: playwright
 [[- end ]]
     labels:
       - dependencies

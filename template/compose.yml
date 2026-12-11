@@ -18,9 +18,10 @@ services:
 
   hugo:
     user: ${FIXUID:-1000}:${FIXGID:-1000}
-    # Latest version: https://hub.docker.com/r/hugomods/hugo/tags (a debian-*-node-* tag: Node.js runs pnpm[[ if .AddTailwind ]] and the Tailwind CLI[[ end ]])
+    # Latest version: https://github.com/gohugoio/hugo/pkgs/container/hugo
     # Builds[[ if .AddE2E ]], the E2E tests[[ end ]] and CI all use this image, so it is the only place the Hugo version is pinned.
     image: [[ .HugoImageTag ]]
+    entrypoint: []
     working_dir: /src
     environment:
       # The image's home directory belongs to its own user, not to FIXUID
@@ -37,7 +38,7 @@ services:
     ports:
       - "${DOCKER_HUGO_PORT:-1313}:1313"
 
-  web:
+  nginx:
     profiles: [preview[[ if .AddE2E ]], e2e[[ end ]]]
     # Latest version: https://hub.docker.com/_/nginx/tags
     image: [[ .NginxImageTag ]]
@@ -64,10 +65,10 @@ services:
     image: mcr.microsoft.com/playwright:v[[ .PlaywrightVersion ]]-noble
     working_dir: /src
     environment:
-      BASE_URL: http://web
+      BASE_URL: http://nginx
       HOME: /tmp
     depends_on:
-      - web
+      - nginx
     volumes:
       - .:/src
 [[- end ]]
