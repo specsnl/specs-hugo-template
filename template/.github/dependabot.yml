@@ -9,7 +9,7 @@ updates:
     cooldown:
       default-days: 3
     labels:
-      - npm
+      - node
     commit-message:
       prefix: build
       include: scope
