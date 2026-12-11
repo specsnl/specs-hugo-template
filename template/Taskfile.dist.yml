@@ -90,7 +90,7 @@ tasks:
           HUGO_FLAGS: '--baseURL http://localhost:{{ .PORT }}'
       - task: dc
         vars:
-          SUB_CMD: 'run --rm --service-ports web'
+          SUB_CMD: 'run --rm --service-ports nginx'
 
   audit:
     desc: Audit the Node packages

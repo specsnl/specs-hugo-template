@@ -38,7 +38,7 @@ services:
     ports:
       - "${DOCKER_HUGO_PORT:-1313}:1313"
 
-  web:
+  nginx:
     profiles: [preview[[ if .AddE2E ]], e2e[[ end ]]]
     # Latest version: https://hub.docker.com/_/nginx/tags
     image: [[ .NginxImageTag ]]
@@ -65,10 +65,10 @@ services:
     image: mcr.microsoft.com/playwright:v[[ .PlaywrightVersion ]]-noble
     working_dir: /src
     environment:
-      BASE_URL: http://web
+      BASE_URL: http://nginx
       HOME: /tmp
     depends_on:
-      - web
+      - nginx
     volumes:
       - .:/src
 [[- end ]]

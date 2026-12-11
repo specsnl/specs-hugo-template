@@ -13,7 +13,7 @@ tasks:
             SUB_CMD: '--profile e2e down --remove-orphans'
       - task: :dc
         vars:
-          SUB_CMD: '--profile e2e up --detach web'
+          SUB_CMD: '--profile e2e up --detach nginx'
       - task: :dc:run:e2e-playwright
         vars:
           SUB_CMD: 'node_modules/.bin/playwright test'
