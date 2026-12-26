@@ -29,7 +29,7 @@ computed:
   # Latest version: https://www.npmjs.com/package/markdown-table-formatter
   MarkdownTableFormatterVersion: "2.1.0"
   # Latest version: https://www.npmjs.com/package/pnpm
-  PnpmVersion: "12.30.1"
+  PnpmVersion: "12.31.0"
 
 hooks:
   post-use:
