@@ -25,8 +25,22 @@ tasks:
       FIXGID:
         sh: echo ${FIXGID:-$(id -g)}
     cmds:
-      - defer: docker compose rm --stop --force volume-init
       - FIXUID={{ .FIXUID }} FIXGID={{ .FIXGID }} docker compose {{ .SUB_CMD }} {{ .CLI_ARGS }}
+
+  dc:volume:init:
+    desc: Create the cache directories in the shared volume, owned by the host user
+    summary: |
+      `run --rm` leaves no stopped container behind, and `run: once` keeps it to
+      one run per task invocation, however many services that invocation starts.
+    internal: true
+    run: once
+    cmds:
+      - task: dc
+        vars:
+          # Without --interactive=false, it would read the stdin meant for the task that follows.
+          SUB_CMD: run --rm --interactive=false volume-init
+          # Without this, `task pnpm -- outdated` would hand outdated to busybox too.
+          CLI_ARGS: ""
 
   dc:run:*:
     desc: Run a one-off command in a docker compose service, e.g. "task dc:run:hugo -- hugo version"
@@ -35,6 +49,7 @@ tasks:
       COMPOSE_SERVICES:
         sh: COMPOSE_PROFILES="*" docker compose config --services
     cmds:
+      - task: dc:volume:init
       - task: dc
         vars:
           SUB_CMD: 'run --rm {{ .SERVICE }} {{ .SUB_CMD }}'
@@ -65,6 +80,7 @@ tasks:
     desc: Start the Hugo development server with live reload (http://localhost:1313)
     deps: [ install ]
     cmds:
+      - task: dc:volume:init
       - task: dc
         vars:
           SUB_CMD: 'run --rm --service-ports hugo hugo server --bind 0.0.0.0'

@@ -29,9 +29,6 @@ services:
       HUGO_CACHEDIR: /cache/hugo
       NPM_CONFIG_CACHE: /cache/npm
       pnpm_config_store_dir: /cache/pnpm
-    depends_on:
-      volume-init:
-        condition: service_completed_successfully
     volumes:
       - .:/src
       - cache:/cache
