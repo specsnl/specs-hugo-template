@@ -2,6 +2,7 @@
 version: '3.50'
 
 includes:
+  actions: ./taskfiles/Taskfile.actions.yml
 [[- if .AddE2E ]]
   e2e: ./taskfiles/Taskfile.e2e.yml
 [[- end ]]

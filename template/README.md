@@ -10,6 +10,8 @@ The website [[ .Domain ]]: a static site, built with [Hugo](https://gohugo.io/)[
 - [Docker](https://www.docker.com/products/docker-desktop) (macOS users should prefer
   [OrbStack](https://orbstack.dev/download))
 - [Task](https://taskfile.dev/installation/)
+- [gh](https://cli.github.com), logged in, with the [actions-lock](https://github.com/github/gh-actions-lock) extension
+  (`gh extension install github/gh-actions-lock`), only to change the actions of a workflow
 
 Hugo, Node.js, pnpm[[ if .AddE2E ]], nginx and Playwright[[ else ]] and nginx[[ end ]] all run in Docker containers.
 
@@ -27,6 +29,7 @@ Hugo, Node.js, pnpm[[ if .AddE2E ]], nginx and Playwright[[ else ]] and nginx[[ 
 | `task md:check`        | Check the style of the markdown files                                                      |
 | `task md:fix`          | Align the markdown tables and fix what markdownlint can                                    |
 | `task checkall`        | Run every check: markdownlint, the audit and [[ if .AddE2E ]]the E2E tests[[ else ]]the build[[ end ]]                                 |
+| `task actions:lock`    | Write `.github/workflows/actions.lock`; runs on the host, with your `gh` login             |
 | `task pnpm -- …`       | Run a pnpm command, e.g. `task pnpm -- outdated`                                           |
 | `task dc:run:<s> -- …` | Run a command in a Compose service, e.g. `task dc:run:hugo -- hugo version`                |
 | `task down`            | Remove the containers, networks and volumes                                                |
@@ -43,6 +46,13 @@ place: the `hugo` image in `compose.yml`, which CI uses as well.
 [[- if .AddE2E ]]
 - `e2e/`: the Playwright tests
 [[- end ]]
+
+## GitHub Actions
+
+The workflows name full versions of actions, and `.github/workflows/actions.lock` holds their commits, which are what
+GitHub runs. After changing a `uses:`, run `task actions:lock` and commit the lockfile with it: a workflow that doesn't
+match the lockfile doesn't start, and the `Actions lockfile` job fails. Dependabot updates both, in one pull request for
+all actions.
 
 ## Deployment
 
