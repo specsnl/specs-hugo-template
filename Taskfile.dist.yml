@@ -6,6 +6,10 @@ silent: true
 vars:
   SPECS_TEMPLATE_NAME: specs-hugo-template
   SPECS_TEMPLATE_TEST_NAME: '{{ .SPECS_TEMPLATE_NAME }}-test'
+  # Where the checks render the cases; each render is removed and made again.
+  RENDER_DIR: '{{ .RENDER_DIR | default "/tmp/specs-hugo-template-check" }}'
+  CASES:
+    sh: for file in cases/*.json; do basename "$file" .json; done
 
 tasks:
 
@@ -19,6 +23,62 @@ tasks:
     desc: Validate the specs template
     cmds:
       - specs template validate . --strict
+
+  check:
+    desc: Run every check of the template, and those of the project rendered for every case in cases/
+    cmds:
+      - task: validate
+      - task: check:files
+      - for: { var: CASES }
+        task: check:case:{{ .ITEM }}
+
+  check:files:
+    desc: Render every case without hooks, and check its JSON, YAML, TOML and GitHub workflows
+    cmds:
+      - for: { var: CASES }
+        task: check:files:one
+        vars:
+          CASE: '{{ .ITEM }}'
+
+  check:files:one:
+    internal: true
+    vars:
+      DIR: '{{ .RENDER_DIR }}/files/{{ .CASE }}'
+    cmds:
+      - echo "── files of {{ .CASE }}"
+      - rm -rf "{{ .DIR }}"
+      - mkdir -p "{{ .RENDER_DIR }}/files"
+      - specs use ./ "{{ .DIR }}" --use-defaults --yes --no-hooks --values "cases/{{ .CASE }}.json"
+      # .vscode holds JSON with comments.
+      - |
+        docker compose run --rm --no-TTY --volume "{{ .DIR }}:/work:ro" --entrypoint sh yq -c '
+          find . -path ./.vscode -prune -o -type f \( -name "*.json" -o -name "*.yml" -o -name "*.yaml" -o -name "*.toml" \) -print > /tmp/files
+          status=0
+          while read -r file; do
+            case "$file" in *.json) format=json ;; *.toml) format=toml ;; *) format=yaml ;; esac
+            yq --input-format "$format" --output-format json . "$file" > /dev/null || { echo "Invalid $format: $file" >&2; status=1; }
+          done < /tmp/files
+          exit $status
+        '
+      # actionlint only finds the workflows and local actions of a git repository.
+      - git init --quiet "{{ .DIR }}"
+      - docker compose run --rm --no-TTY --volume "{{ .DIR }}:/work:ro" actionlint
+    requires:
+      vars: [CASE]
+
+  check:case:*:
+    desc: Render one case with its hooks and run the checks of the project, e.g. "task check:case:default"
+    vars:
+      CASE: '{{ index .MATCH 0 }}'
+      # Docker Compose names the containers and volumes after this directory.
+      DIR: '{{ .RENDER_DIR }}/{{ .SPECS_TEMPLATE_NAME }}-{{ .CASE }}'
+    cmds:
+      - echo "── {{ .CASE }}"
+      - rm -rf "{{ .DIR }}"
+      - mkdir -p "{{ .RENDER_DIR }}"
+      - specs use ./ "{{ .DIR }}" --use-defaults --yes --values "cases/{{ .CASE }}.json"
+      - defer: task --dir "{{ .DIR }}" down
+      - task --dir "{{ .DIR }}" checkall
 
   cleanup:ignored:
     desc: Remove all git ignored files
@@ -68,6 +128,6 @@ tasks:
     status:
       - test ! -d "{{ .SPECS_TEMPLATE_TEST_NAME }}"
     cmds:
-      - cd "{{ .SPECS_TEMPLATE_TEST_NAME }}" && task down
+      - task --dir "{{ .SPECS_TEMPLATE_TEST_NAME }}" down
       - rm -rf "{{ .SPECS_TEMPLATE_TEST_NAME }}"
       - specs template delete "{{ .SPECS_TEMPLATE_TEST_NAME }}"
