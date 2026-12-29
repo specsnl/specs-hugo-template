@@ -58,7 +58,7 @@ services:
   e2e-playwright:
     profiles: [e2e]
     user: ${FIXUID:-1000}:${FIXGID:-1000}
-    # Keep in step with @playwright/test in package.json.
+    # Keep in step with @playwright/test in package.json; CI fails when they differ.
     image: mcr.microsoft.com/playwright:v[[ .PlaywrightVersion ]]-noble
     working_dir: /src
     environment:

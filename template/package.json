@@ -10,7 +10,7 @@
 [[- end ]]
     "devDependencies": {
 [[- if .AddE2E ]]
-        "@playwright/test": "^[[ .PlaywrightVersion ]]",
+        "@playwright/test": "[[ .PlaywrightVersion ]]",
 [[- end ]]
 [[- if .AddTailwind ]]
         "@tailwindcss/cli": "^[[ .TailwindVersion ]]",
