@@ -49,7 +49,7 @@ specs use git@github.com:specsnl/specs-hugo-template <dir-name>
 | `AddE2E`             | `true`                          | Playwright E2E tests; without them CI runs a "Build site" job |
 
 The image and package versions are pinned once, under `computed` in `project.yml`. Dependabot keeps them up to date
-in the generated project, except the Playwright image: that one is raised by hand, together with `@playwright/test`.
+in the generated project.
 
 ## Overview task commands
 

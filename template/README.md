@@ -39,8 +39,7 @@ place: the `hugo` image in `compose.yml`, which CI uses as well.
 [[- if .AddE2E ]]
 
 Raise Playwright in two places at once: `@playwright/test` in `package.json` (an exact version, without `^`) and the
-`playwright` image in `compose.yml`. CI fails when they differ, also on a Dependabot pull request, which
-raises only the package.
+`playwright` image in `compose.yml`. Dependabot raises both in one pull request, and CI fails when they differ.
 [[- end ]]
 
 ## Structure

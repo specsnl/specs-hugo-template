@@ -1,7 +1,39 @@
 # Config options: https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
 
 version: 2
+[[- if .AddE2E ]]
+
+# One pull request for @playwright/test and its image: their versions must match, and CI fails when they differ.
+multi-ecosystem-groups:
+  playwright:
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
+      include: scope
+[[ end ]]
 updates:
+[[- if .AddE2E ]]
+  - package-ecosystem: npm
+    directory: /
+    patterns:
+      - "@playwright/test"
+    multi-ecosystem-group: playwright
+    cooldown:
+      default-days: 3
+    labels:
+      - node
+  - package-ecosystem: docker-compose
+    directory: /
+    patterns:
+      # Dependabot matches the image name without its registry, mcr.microsoft.com.
+      - playwright
+    multi-ecosystem-group: playwright
+    cooldown:
+      default-days: 3
+    labels:
+      - docker
+[[- end ]]
   - package-ecosystem: npm
     directory: /
     schedule:
@@ -19,11 +51,6 @@ updates:
         patterns:
           - tailwindcss
           - "@tailwindcss/*"
-[[- end ]]
-[[- if .AddE2E ]]
-      playwright:
-        patterns:
-          - "@playwright/test"
 [[- end ]]
       npm-minor-patch:
         update-types:
@@ -50,11 +77,6 @@ updates:
       interval: weekly
     cooldown:
       default-days: 3
-[[- if .AddE2E ]]
-    ignore:
-      # Raised by hand in the pull request that raises @playwright/test; CI fails when they differ.
-      - dependency-name: playwright
-[[- end ]]
     labels:
       - docker
     commit-message:
