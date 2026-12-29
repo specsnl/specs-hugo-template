@@ -40,6 +40,10 @@ updates:
     commit-message:
       prefix: build
       include: scope
+    groups:
+      github-actions:
+        patterns:
+          - "*"
   - package-ecosystem: docker-compose
     directory: /
     schedule:

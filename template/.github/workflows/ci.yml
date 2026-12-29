@@ -19,13 +19,24 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
       - name: Install Task
-        uses: go-task/setup-task@v2
+        uses: go-task/setup-task@v2.2.0
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Audit check for pnpm
         run: task audit
+
+  actions-lockfile:
+    name: Actions lockfile
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify actions.lock
+        uses: github/gh-actions-lock@verify/v0.5.1
 [[- if .AddE2E ]]
 
   e2e-check-tests:
@@ -33,21 +44,21 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
       - name: Install Task
-        uses: go-task/setup-task@v2
+        uses: go-task/setup-task@v2.2.0
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Build the site and run the E2E tests
         run: task e2e:test
       - name: Upload Playwright report
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: playwright-report
           path: playwright-report/
       - name: Upload the built site
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: site
           path: public/
@@ -58,15 +69,15 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
       - name: Install Task
-        uses: go-task/setup-task@v2
+        uses: go-task/setup-task@v2.2.0
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Build the site
         run: task build
       - name: Upload the built site
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: site
           path: public/

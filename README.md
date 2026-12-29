@@ -14,6 +14,10 @@ Playwright. The generated project's README lists its tasks.
 - [Specs CLI](https://github.com/specsnl/specs-cli)
 - [Docker](https://www.docker.com/products/docker-desktop) and [Task](https://taskfile.dev/installation/): the
   post-use hook installs the Node packages (creating `pnpm-lock.yaml`) and aligns the markdown tables
+- [gh](https://cli.github.com), logged in, with the [actions-lock](https://github.com/github/gh-actions-lock) extension
+  (`gh extension install github/gh-actions-lock`), for the post-use hook that writes `.github/workflows/actions.lock`.
+  Without them the hook only warns; run `task actions:lock` in the project later, because its CI fails without the
+  lockfile
 
 The repository is private, so specs-cli clones it over SSH with your GitHub key.
 

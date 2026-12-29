@@ -26,6 +26,10 @@
                 "do_not_enforce_on_create": false,
                 "required_status_checks": [
                     {
+                        "context": "Actions lockfile",
+                        "integration_id": 15368
+                    },
+                    {
                         "context": "[[ if .AddE2E ]]Check E2E tests[[ else ]]Build site[[ end ]]",
                         "integration_id": 15368
                     },
