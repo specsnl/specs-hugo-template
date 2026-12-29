@@ -36,6 +36,12 @@ Hugo, Node.js, pnpm[[ if .AddE2E ]], nginx and Playwright[[ else ]] and nginx[[ 
 
 Set `DOCKER_HUGO_PORT` or `DOCKER_WEB_PORT` when the default ports are taken. The Hugo version is pinned in one
 place: the `hugo` image in `compose.yml`, which CI uses as well.
+[[- if .AddE2E ]]
+
+Raise Playwright in two places at once: `@playwright/test` in `package.json` (an exact version, without `^`) and the
+`playwright` image in `compose.yml`. CI fails when they differ, also on a Dependabot pull request, which
+raises only the package.
+[[- end ]]
 
 ## Structure
 

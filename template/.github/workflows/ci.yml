@@ -45,6 +45,14 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
+      - name: Check that package.json and the Playwright image name the same version
+        run: |
+          package=$(jq --raw-output '.devDependencies["@playwright/test"]' package.json)
+          image=$(grep -oP 'mcr\.microsoft\.com/playwright:v\K[\d.]+' compose.yml)
+          if [ "$package" != "$image" ]; then
+            echo "::error::package.json has @playwright/test $package, the playwright image in compose.yml has $image"
+            exit 1
+          fi
       - name: Install Task
         uses: go-task/setup-task@v2.2.0
         with:
