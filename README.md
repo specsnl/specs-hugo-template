@@ -19,18 +19,16 @@ Playwright. The generated project's README lists its tasks.
   Without them the hook only warns; run `task actions:lock` in the project later, because its CI fails without the
   lockfile
 
-The repository is private, so specs-cli clones it over SSH with your GitHub key.
-
 Download the template and store it locally:
 
 ```bash
-specs template download git@github.com:specsnl/specs-hugo-template specs-hugo-template
+specs template download specsnl/specs-hugo-template specs-hugo-template
 ```
 
 Or use it directly without downloading:
 
 ```bash
-specs use git@github.com:specsnl/specs-hugo-template <dir-name>
+specs use specsnl/specs-hugo-template <dir-name>
 ```
 
 ## Variables
