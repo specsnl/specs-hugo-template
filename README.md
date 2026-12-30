@@ -59,6 +59,7 @@ An overview of all Task commands:
 $ task --list
 
 task: Available tasks for this project:
+* check:                  Run every check of the template, and those of the project rendered for every case in cases/
 * cleanup:                Cleanup of almost all git gitignored files and untracked files
 * test:                   Test the specs template
 * update:                 Update the specs template
@@ -72,6 +73,20 @@ Pass variables to `task test` after `--`, e.g. `task test -- --arg AddTailwind=f
 passed with `--arg` need specs-cli v0.0.16 or later
 ([#180](https://github.com/specsnl/specs-cli/issues/180)); with older versions use a values file:
 `task test -- --values values.json`.
+
+## Checks
+
+```bash
+task check                # everything below
+task validate             # validate the template
+task check:files          # render every case without hooks, and check its JSON, YAML, TOML and GitHub workflows
+task check:case:default   # render one case with its hooks and run the project's own checks
+```
+
+A case is a values file in `cases/`; what it leaves out gets its default. CI runs every file in that directory, on
+each pull request and every week, so a new case only needs a new file.
+
+The images of the tools that `task check:files` uses are in `compose.yml`, where Dependabot keeps them up to date.
 
 ## License
 
