@@ -19,18 +19,16 @@ Playwright. The generated project's README lists its tasks.
   Without them the hook only warns; run `task actions:lock` in the project later, because its CI fails without the
   lockfile
 
-The repository is private, so specs-cli clones it over SSH with your GitHub key.
-
 Download the template and store it locally:
 
 ```bash
-specs template download git@github.com:specsnl/specs-hugo-template specs-hugo-template
+specs template download specsnl/specs-hugo-template specs-hugo-template
 ```
 
 Or use it directly without downloading:
 
 ```bash
-specs use git@github.com:specsnl/specs-hugo-template <dir-name>
+specs use specsnl/specs-hugo-template <dir-name>
 ```
 
 ## Variables
@@ -93,8 +91,9 @@ each pull request and every week, so a new case only needs a new file.
 The images of the tools for `task check:own` and `task check:files` are in `compose.yml`, where Dependabot keeps them up
 to date.
 
-To block a merge on a failing CI, require the `CI gate` check in a ruleset of this repository: it fails when any other
-job does, and its name doesn't change with the cases.
+The ruleset for `main` requires the `CI gate` check: it fails when any other job does, and its name doesn't change with
+the cases. The ruleset is in `.github/rulesets/`, but GitHub does not read it from there: import it under the
+repository's Settings → Rules → Rulesets after changing it.
 
 The workflow of this repository has a lockfile of its own, `.github/workflows/actions.lock`, apart from the one the
 post-use hook writes in a new project. After changing a `uses:` in `.github/workflows/`, run `task actions:lock` and
